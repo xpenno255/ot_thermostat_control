@@ -79,4 +79,4 @@ sun position; a cloud-cover guess alone receives no heating credit.
 
 - `house.yaml` — whole-house facts and shared assumptions.
 - `rooms/_template.yaml` — annotated schema. Copy to start a new room.
-- `rooms/<area_id>.yaml` — one per HA area that is heated.
+- `rooms/<area_id>.yaml` — one per HA area; unheated spaces (garage, landing) carry `heated: false`.

@@ -123,7 +123,7 @@ openings:
 
 def test_shipped_house_loads_every_room_without_skips():
     house, rooms = load_all_rooms(HOUSE_DIR)
-    assert len(rooms) == 9
+    assert len(rooms) == 11  # 9 heated zones + garage + landing (heated: false)
     for r in rooms.values():
         skipped = [w for w in r.warnings if "skipped" in w or "unknown construction" in w]
         assert not skipped, (r.room_id, skipped)

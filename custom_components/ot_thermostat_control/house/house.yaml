@@ -27,8 +27,8 @@ heating:
   system: evohome                  # controller 01:144444 via ramses_cc, plus evohome cloud as backup
   boiler: ems-esp                  # see select.boiler_dhw_comfort
   emitters: radiators
-  flow_temperature_c: null           # deliberately reduced from default to improve comfort and cut gas use / boiler cycling; record the setting
-  flow_temperature_notes: Radiators sized or upgraded (living room K3) to deliver enough output at the reduced flow temperature.
+  flow_temperature_c: null           # variable, not a fixed setting: the Home Heating Optimisation integration's boiler coordinator writes number.boiler_selflowtemp
+  flow_temperature_notes: Flow temperature is set dynamically by the Home Heating Optimisation integration, kept low to improve comfort and cut gas use / boiler cycling. Radiators sized or upgraded (living room K3) to deliver enough output at reduced flow temperatures.
   zone_controller_id: "01:144444"
   optimum_start_enabled: true        # confirmed by owner 2026-09-04; v2 phase-1 pre-heat (release to schedule before an upward switchpoint) therefore has an effect
   unzoned_emitters:
@@ -118,6 +118,15 @@ constructions:
     u_value: 0.8
     confidence: estimated
 
+  roof_garage:
+    description: garage roof, form and insulation not surveyed; assume uninsulated
+    u_value: 2.0
+    confidence: unknown
+  garage_door:
+    description: garage vehicle door on the S front wall, type and size not surveyed; assume single-skin metal
+    u_value: 5.0
+    confidence: unknown
+
 # Shared environmental sources used by every room
 environment:
   weather_entity: weather.pirateweather
@@ -145,6 +154,30 @@ ventilation:
     bifold seals), so infiltration losses land downstairs while the fan runs. A purge in the master bedroom is a
     direct heat loss from that room. Air movement from the extract is small and does not change the operative
     temperature model, but fan speed is a useful input for infiltration in v2.
+
+# Wi-Fi access points (UniFi, seven U7). Positions from owner-annotated plans, 2026-09-08.
+# `plan_number` is the number on docs/house/floor_plans/House_*_APs.png, a separate numbering from the
+# radiator plan_numbers in the room files. `faces` is the direction of the mounting symbol, not a coverage boundary.
+# Channels and radio settings are live in the UniFi controller and deliberately not recorded here.
+network:
+  measured_on: 2026-09-08
+  confidence: estimated             # positions from drawings, heights approximate; ceiling heights not recorded
+  controller: udm-se
+  ap_model: U7
+  plans:
+    - House_Ground_Floor_APs.png
+    - House_First_Floor_APs.png
+  access_points:
+    - {plan_number: 1, room: living_room, floor: ground_floor, mount: wall, height_m: 1.0, position: rear/right corner near bay, kitchen side, faces: front of house along living room, notes: in the single-storey extension, so not directly below AP 6}
+    - {plan_number: 2, room: kitchen, floor: ground_floor, mount: wall, height_m: 2.2, position: right-hand wall by side lobby, faces: across kitchen towards living room}
+    - {plan_number: 3, room: utility, floor: ground_floor, mount: wall, height_m: 1.8, position: left side near rear, faces: across utility}
+    - {plan_number: 4, room: garage, floor: ground_floor, mount: wall, height_m: 2.0, position: W wall, S of the lobby door, faces: into garage}
+    - {plan_number: 5, room: study, floor: ground_floor, mount: sideboard, height_m: 1.2, position: front/right side of room, faces: across study, notes: pose (upright/tilted/flat) not recorded}
+    - {plan_number: 6, room: bedroom, floor: first_floor, mount: ceiling, height_m: null, position: near landing doorway, faces: down}
+    - {plan_number: 7, room: landing, floor: first_floor, mount: ceiling, height_m: null, position: S end of the N-S leg, by bathroom and spare room doors, faces: down}
+  notes: |
+    Each U7 is a small continuous heat source (~10 W); keep room air-temperature sensors clear of them
+    as with other electronics (README siting rules). Detail: Homelab/Unifi/AP-PLACEMENT.md.
 
 # Global mode helpers the heating logic reads
 modes:

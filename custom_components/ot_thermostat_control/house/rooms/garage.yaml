@@ -1,0 +1,141 @@
+# Garage — extracted from floor plans 2026-09-04 plus Home Assistant registry; added 2026-09-08.
+# See ../README.md for conventions. Anything null still needs measuring on site.
+# Unheated. Not a heating zone, so the integration never loads this file; kept for whole-house modelling
+# (party-wall temperatures for utility and the side lobby) and for the AP inventory in house.yaml.
+room:
+  id: garage
+  name: Garage
+  floor: ground_floor
+  use: other
+  heated: false
+geometry:
+  measured_on: '2026-09-08'
+  confidence: surveyed
+  source: floor_plan
+  length_m: 6.13
+  width_m: 3.12
+  height_m: null
+  height_assumed_m: 2.3
+  floor_area_m2: 19.1
+  volume_m3: 44.0
+  shape_notes: Attached single garage on the E side of the house, 3.12 (E-W) x 6.13 (N-S). Front (S) wall is on
+    the front elevation line of the study bay. Height, roof form and door not on the plan.
+boundaries:
+  measured_on: '2026-09-08'
+  confidence: estimated
+  notes: 'Compass labels are the house''s own axes: N=7 deg, E=97 deg, S=187 deg, W=277 deg. See house.yaml
+    face_bearings_deg. Wall lengths scaled from the plan, +/-0.15 m; heights use height_assumed_m.'
+  faces:
+  - face: north
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 5.1
+    adjacent: utility
+    notes: ~2.2 m of the N wall backs onto the utility (see utility.yaml south face).
+  - face: north
+    boundary: outside
+    construction: external_wall_main
+    gross_area_m2: 2.1
+    adjacent: null
+    notes: ~0.9 m E of the utility is external. Construction and age of the garage walls not confirmed.
+  - face: east
+    boundary: outside
+    construction: external_wall_main
+    gross_area_m2: 14.1
+    adjacent: null
+  - face: south
+    boundary: outside
+    construction: external_wall_main
+    gross_area_m2: 7.2
+    adjacent: null
+    notes: Front elevation. Contains the garage door (see openings); gross area includes it.
+  - face: west
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 6.0
+    adjacent: hall (side lobby)
+    notes: ~2.6 m shared with the side lobby between kitchen, utility and garage. Door from the lobby into the garage.
+  - face: west
+    boundary: outside
+    construction: external_wall_main
+    gross_area_m2: 8.1
+    adjacent: null
+    notes: ~3.5 m facing the side passage between garage and study.
+  - face: floor
+    boundary: ground
+    construction: ground_floor_solid_1980s
+    gross_area_m2: 19.1
+    adjacent: null
+    notes: Assumed uninsulated concrete slab; age unknown, the 1980s slab entry is the nearest U-value.
+  - face: ceiling
+    boundary: roof
+    construction: roof_garage
+    gross_area_m2: 19.1
+    adjacent: null
+    notes: Roof form (flat or pitched) and insulation not surveyed.
+openings:
+  measured_on: '2026-09-08'
+  confidence: unknown
+  notes: Garage door is not drawn with a size on the plan. The internal door to the side lobby (~0.8 x 2.0 m)
+    is noted on the west face, not listed here, because openings are external surfaces in the model.
+  items:
+  - id: garage_door_south
+    type: door
+    face: south
+    width_m: 2.1
+    height_m: 2.0
+    area_m2: 4.2
+    construction: garage_door
+    frame: null
+    covering: null
+    covering_closed_at_night: null
+    openable: true
+    contact_sensor: null
+    notes: Size is a typical single up-and-over door; measure. Large air leak when open.
+heating:
+  measured_on: '2026-09-08'
+  confidence: surveyed
+  zone_id: null
+  climate_primary: null
+  climate_backup: null
+  emitters: []
+  zone_sensor: null
+  preferred_air_temperature_entity: sensor.garage_motion_sensor_temperature
+  notes: 'Unheated, but holds the boiler (ems-esp) with its flow and return pipework, the Alpha ESS inverter and
+    battery, and a fridge-freezer. Standing losses from these keep the garage above outdoor temperature in winter,
+    which reduces the loss through the utility and lobby party walls. No measurement of this offset yet; the Hue
+    sensor temperature is the only reading.'
+sensors:
+  temperature:
+  - sensor.garage_motion_sensor_temperature
+  humidity: []
+  occupancy:
+  - binary_sensor.garage_occupancy
+  - binary_sensor.garage_motion_sensor
+  motion:
+  - binary_sensor.garage_motion_sensor
+  illuminance:
+  - sensor.garage_motion_sensor_illuminance
+  contacts: []
+  other:
+  - sensor.boiler_flow_temperature_temperature
+  - sensor.boiler_return_temp_temperature
+  - sensor.fridge_temperature_measurement
+  positions: {}
+  air_temperature_decision: Use the Hue motion sensor; only reading available. Position not recorded.
+  position_notes: Wi-Fi AP 4 (house.yaml network) is wall-mounted on the W wall at 2.0 m, S of the lobby door.
+usage:
+  occupied_pattern: null
+  typical_activity: null
+  typical_clothing_clo: null
+  internal_gains_w: null
+  draught_sources:
+  - garage door
+  notes: Storage and plant room. Boiler casing and pipework losses are the main continuous gain; not yet estimated.
+model:
+  measured_on: null
+  confidence: unknown
+  effective_loss_coefficient: null
+  solar_gain_notes: null
+  thermal_camera_survey: null
+photos: []

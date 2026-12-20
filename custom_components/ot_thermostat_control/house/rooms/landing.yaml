@@ -1,0 +1,168 @@
+# Landing — extracted from floor plans 2026-09-04 plus Home Assistant registry; added 2026-09-08.
+# See ../README.md for conventions. Anything null still needs measuring on site.
+# No emitter of its own. Not a heating zone, so the integration never loads this file; kept for whole-house
+# modelling (it couples the hall, bathroom and bedrooms) and for the AP inventory in house.yaml.
+room:
+  id: landing
+  name: Landing
+  floor: first_floor
+  use: hall
+  heated: false
+geometry:
+  measured_on: '2026-09-08'
+  confidence: estimated
+  source: floor_plan
+  length_m: 4.35
+  width_m: 1.04
+  height_m: 2.4
+  floor_area_m2: 7.3
+  volume_m3: 17.5
+  shape_notes: 'L-shape. N-S leg 1.04 x 4.35 m between the studio/spare room on the E and the Max Room/bathroom on
+    the W, ending at the front (S) wall with a window. E-W leg 1.0 x 2.75 m between the Max Room (N) and bathroom (S),
+    ending at the master bedroom door. Stairs are not drawn on either plan; the E-W leg lines up over the hall and is
+    almost certainly the stairwell head, open to the hall below. Areas: N-S leg 4.5 m2, E-W leg 2.75 m2.'
+boundaries:
+  measured_on: '2026-09-08'
+  confidence: estimated
+  notes: 'Compass labels are the house''s own axes: N=7 deg, E=97 deg, S=187 deg, W=277 deg. See house.yaml
+    face_bearings_deg. Wall lengths scaled from the first-floor plan, +/-0.15 m, x 2.4 m height.'
+  faces:
+  - face: south
+    boundary: outside
+    construction: external_wall_main
+    gross_area_m2: 2.5
+    adjacent: null
+    notes: S end of the N-S leg, 1.04 m wide, front elevation. Contains the landing window.
+  - face: east
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 2.9
+    adjacent: studio
+    notes: ~1.2 m, with the studio door.
+  - face: east
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 7.6
+    adjacent: bedroom_2
+    notes: ~3.15 m, with the spare room door.
+  - face: north
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 2.5
+    adjacent: toilet (first floor)
+    notes: N end of the N-S leg; toilet door. Toilet has no emitter but is enclosed by heated rooms on every side,
+      so it tracks them; modelled as heated_room rather than unheated_space (which the model puts halfway to outdoors).
+  - face: west
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 2.8
+    adjacent: max_room
+    notes: ~1.15 m of the N-S leg, N of the E-W leg.
+  - face: west
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 5.3
+    adjacent: bathroom
+    notes: ~2.2 m of the N-S leg, S of the E-W leg. Bathroom has a towel rail on this wall (house.yaml
+      unzoned_emitters) so it is warm whenever the circuit is hot.
+  - face: north
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 6.6
+    adjacent: max_room
+    notes: N side of the E-W leg, 2.75 m.
+  - face: south
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 6.6
+    adjacent: bathroom
+    notes: S side of the E-W leg, 2.75 m.
+  - face: west
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 2.4
+    adjacent: bedroom
+    notes: W end of the E-W leg, 1.0 m, master bedroom door.
+  - face: floor
+    boundary: heated_room
+    construction: null
+    gross_area_m2: 7.3
+    adjacent: hall, kitchen, toilet (ground floor)
+    notes: E-W leg is open to the hall stairwell; N-S leg sits over the ground-floor toilet and the S edge of the
+      kitchen.
+  - face: ceiling
+    boundary: loft
+    construction: roof_loft
+    gross_area_m2: 7.3
+    adjacent: null
+    notes: ~400 mm mineral wool above, cold slate roof. Loft close to outdoor temperature.
+openings:
+  measured_on: '2026-09-08'
+  confidence: estimated
+  notes: Window scaled from the plan; frame assumed to match the other first-floor windows.
+  items:
+  - id: window_south
+    type: window
+    face: south
+    width_m: 0.9
+    height_m: 1.15
+    area_m2: 1.04
+    construction: window_timber_dg
+    frame: timber
+    covering: null
+    covering_closed_at_night: null
+    openable: true
+    contact_sensor: null
+    notes: Landing window at the S end of the N-S leg. Measure; other first-floor windows are 1.146 m high.
+heating:
+  measured_on: '2026-09-08'
+  confidence: estimated
+  zone_id: null
+  climate_primary: null
+  climate_backup: null
+  emitters: []
+  zone_sensor: null
+  preferred_air_temperature_entity: sensor.aqara_landing_motion_sensor_temperature
+  notes: 'No emitter. Warmed by the open stairwell from the hall zone, the bathroom towel rail and the bedroom doors.
+    hall.yaml notes the Hall zone probably also covers the landing. MEV extract at the top of the stairs pulls air up
+    the stairwell whenever the fan runs (house.yaml ventilation).'
+sensors:
+  temperature:
+  - sensor.aqara_landing_motion_sensor_temperature
+  - sensor.landing_motion_sensor_temperature
+  humidity:
+  - sensor.aqara_landing_motion_sensor_humidity
+  occupancy:
+  - binary_sensor.landing_occupancy
+  - binary_sensor.aqara_landing_motion_sensor_presence
+  - binary_sensor.landing_motion_sensor
+  motion:
+  - binary_sensor.aqara_landing_motion_sensor_pir_detection
+  - binary_sensor.landing_motion_sensor_motion
+  illuminance:
+  - sensor.aqara_landing_motion_sensor_illuminance
+  - sensor.landing_motion_sensor_illuminance
+  contacts: []
+  other: []
+  positions: {}
+  air_temperature_decision: Prefer the Aqara FP300 (mains, reports humidity too) over the Hue; compare the two
+    before trusting either. Positions not recorded.
+  position_notes: Wi-Fi AP 7 (house.yaml network) is ceiling-mounted at the S end of the N-S leg by the bathroom and
+    spare room doors. Keep temperature sensors off that ceiling area.
+usage:
+  occupied_pattern: null
+  typical_activity: null
+  typical_clothing_clo: null
+  internal_gains_w: null
+  draught_sources:
+  - stairwell from hall (letterbox, front door)
+  - MEV extract at top of stairs
+  notes: Transit space. Its temperature is a useful proxy for the first-floor circulation air that the bedrooms exchange
+    with through open doors.
+model:
+  measured_on: null
+  confidence: unknown
+  effective_loss_coefficient: null
+  solar_gain_notes: One small S window; negligible.
+  thermal_camera_survey: null
+photos: []
