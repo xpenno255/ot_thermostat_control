@@ -120,7 +120,7 @@ sensors:
   other:
   - sensor.boiler_flow_temperature_temperature
   - sensor.boiler_return_temp_temperature
-  - sensor.fridge_temperature_measurement
+  - sensor.garage_samsung_refrigerator_tp1x_ref_21k_fridge_temperature
   positions: {}
   air_temperature_decision: Use the Hue motion sensor; only reading available. Position not recorded.
   position_notes: Wi-Fi AP 4 (house.yaml network) is wall-mounted on the W wall at 2.0 m, S of the lobby door.
